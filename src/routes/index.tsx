@@ -118,6 +118,26 @@ const GIFT_DICTIONARY: Record<string, string> = {
   demo: "You found the demo gift! 🎁 Try ?id=<your-guid> in the URL.",
 };
 
+// Optional wishlist per GUID. Keys use the same GUIDs as GIFT_DICTIONARY, so a
+// giftee's wishlist appears with their name. GUIDs without an entry show no list.
+// Sample data only: replace with real wishes.
+const WISHLIST_DICTIONARY: Record<string, string[]> = {
+  "d39fd955-d395-4543-b361-66c131488e65": [
+    "A good pair of running shoes",
+    "Dark chocolate (the 85% kind)",
+  ],
+  "fa7c7037-2910-47af-b55e-894fe0432c28": [
+    "Noise-cancelling headphones",
+    "A cricket bat",
+  ],
+  "7968f50b-5d54-4eab-97b8-14f572ba6063": [
+    "A houseplant that is hard to kill",
+    "Board games for two",
+    "A nice notebook and fountain pen",
+    "Gift card for a bookstore",
+  ],
+};
+
 function Index() {
   const guid = useMemo(() => {
     if (typeof window === "undefined") return null;
@@ -126,6 +146,9 @@ function Index() {
   }, []);
 
   const message = guid ? GIFT_DICTIONARY[guid] : undefined;
+  // hasOwn avoids picking up prototype keys such as "constructor".
+  const wishlist =
+    guid && Object.hasOwn(WISHLIST_DICTIONARY, guid) ? WISHLIST_DICTIONARY[guid] : undefined;
 
   const [stage, setStage] = useState<"sky" | "falling" | "opened">("sky");
   const sleighGiftRef = useRef<HTMLImageElement>(null);
@@ -294,6 +317,16 @@ function Index() {
                   <p className="postcard-message-bad postcard-missing">
                     Don't try to be sneaky!
                   </p>
+                )}
+                {message && wishlist && wishlist.length > 0 && (
+                  <div className="postcard-wishlist">
+                    <p className="postcard-wishlist-title">Their wish list</p>
+                    <ul>
+                      {wishlist.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
                 <div className="postcard-signature">— With love, Santa</div>
               </div>
