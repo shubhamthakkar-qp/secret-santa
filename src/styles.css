@@ -507,7 +507,22 @@
   color: #1f6b3a;
   letter-spacing: 0.01em;
 }
+.postcard-title-bad {
+  font-family: "Playfair Display", "Georgia", serif;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: #b11c1c;
+  letter-spacing: 0.01em;
+}
 .postcard-message {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  color: #1f6b3a;
+}
+.postcard-message-bad {
   font-family: "Cormorant Garamond", "Georgia", serif;
   font-size: 20px;
   line-height: 1.5;
