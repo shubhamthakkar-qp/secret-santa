@@ -582,3 +582,23 @@
   color: #d4a936;
   font-size: 12px;
 }
+
+/* Music on/off button (top-right, above the scene) */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  padding: 6px 12px;
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 14px;
+  color: #fffdf5;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(212, 169, 54, 0.7);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  background: rgba(0, 0, 0, 0.65);
+}
